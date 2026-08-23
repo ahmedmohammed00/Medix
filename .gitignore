@@ -1,0 +1,19 @@
+# .NET Core
+bin/
+obj/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Environment Variables (Never commit real secrets!)
+.env
+appsettings.Development.json

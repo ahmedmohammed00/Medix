@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CliniqAI.Core/CliniqAI.Core.csproj" />
+  <Project Path="CliniqAI.Infrastructure/CliniqAI.Infrastructure.csproj" />
+  <Project Path="CliniqAI.Web/CliniqAI.Web.csproj" />
+</Solution>

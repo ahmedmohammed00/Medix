@@ -1,0 +1,297 @@
+/* ============================================================
+   ADD APPOINTMENT — Styles
+   Extends index.css design system
+   ============================================================ */
+
+.booking-page {
+    padding: var(--space-6) var(--space-8);
+    animation: fadeInUp 0.4s var(--ease-out) forwards;
+}
+
+.booking-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+/* ====== FORM ====== */
+.booking-form-card {
+    padding: var(--space-8);
+}
+
+.form-section {
+    padding-bottom: var(--space-6);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+}
+
+.form-section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.fs-number {
+    width: 28px;
+    height: 28px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 10px rgba(8, 145, 178, 0.2);
+}
+
+.form-section-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.form-row {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: var(--space-4);
+    position: relative;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+}
+
+
+
+/* Patient Search Results */
+.patient-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-top: 4px;
+    box-shadow: var(--shadow-md);
+    z-index: 50;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.patient-result-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    cursor: pointer;
+    transition: background var(--duration-fast) ease;
+    border-bottom: 1px solid var(--border);
+}
+
+.patient-result-item:last-child {
+    border-bottom: none;
+}
+
+.patient-result-item:hover {
+    background: var(--bg-secondary);
+}
+
+.pr-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.pr-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.pr-name {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+
+.pr-meta {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* Selected Patient Card */
+.selected-patient-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--cyan-50);
+    border: 1px solid rgba(8, 145, 178, 0.2);
+    border-radius: var(--radius-md);
+    margin-top: var(--space-2);
+}
+
+.sp-info {
+    flex: 1;
+}
+
+.sp-name {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--cyan-900);
+}
+
+.sp-meta {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--cyan-700);
+    margin-top: 2px;
+}
+
+/* ====== SUMMARY PANEL ====== */
+.summary-card {
+    padding: var(--space-6);
+}
+
+.sticky-card {
+    position: sticky;
+    top: calc(var(--topbar-height) + var(--space-6));
+}
+
+.summary-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-item {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.si-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.si-content {
+    flex: 1;
+}
+
+.si-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.si-value {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+.summary-actions {
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+}
+
+.btn-block {
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-lg {
+    padding: var(--space-3) var(--space-6);
+    font-size: 0.95rem;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.form-error {
+    display: block;
+    color: var(--rose-500);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    margin-top: var(--space-2);
+}
+
+/* Utilities */
+.hidden { display: none !important; }
+.mt-3 { margin-top: var(--space-3); }
+.mb-0 { margin-bottom: 0 !important; }
+.pb-0 { padding-bottom: 0 !important; }
+.border-0 { border: 0 !important; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .booking-grid {
+        grid-template-columns: 1fr;
+    }
+    .sticky-card {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .booking-page {
+        padding: var(--space-4);
+    }
+    .booking-form-card, .summary-card {
+        padding: var(--space-5);
+    }
+}

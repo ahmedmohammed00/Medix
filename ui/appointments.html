@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Clinic نظام الإدارة — المواعيد module for scheduling, managing, and tracking patient appointments.">
+    <title>المواعيد — Clinic نظام الإدارة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css?v=3">
+    <link rel="stylesheet" href="css/patients.css?v=3">
+    <link rel="stylesheet" href="css/appointments.css?v=3">
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-layout">
+        <!-- ====== SIDEBAR ====== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <rect x="2" y="10" width="24" height="8" rx="2" fill="currentColor" opacity="0.9"/>
+                            <rect x="10" y="2" width="8" height="24" rx="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">كلينيك برو</span>
+                        <span class="logo-subtitle">نظام الإدارة</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">الرئيسية</span>
+                    <a href="dashboard.html" class="nav-item" id="nav-dashboard">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                        <span>لوحة القيادة</span>
+                    </a>
+                    <a href="appointments.html" class="nav-item active" id="nav-appointments">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>المواعيد</span>
+                        <span class="nav-badge">12</span>
+                    </a>
+                    <a href="patients.html" class="nav-item" id="nav-patients">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>المرضى</span>
+                    </a>
+                    <a href="#" class="nav-item" id="nav-doctors">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        <span>الأطباء</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">الفواتير</span>
+                    <a href="invoices.html" class="nav-item" id="nav-invoices">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <span>الفواتير</span>
+                        <span class="nav-badge warn">3</span>
+                    </a>
+                    <a href="payments.html" class="nav-item" id="nav-payments">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        <span>المدفوعات</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar"><span>DA</span><span class="status-dot online"></span></div>
+                    <div class="user-info">
+                        <span class="user-name">د. أحمد</span>
+                        <span class="user-role">مدير النظام</span>
+                    </div>
+                    <button class="btn-icon" id="btn-settings" aria-label="الإعدادات">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ====== الرئيسية CONTENT ====== -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="btn-icon mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div class="breadcrumb">
+                        <a href="dashboard.html" class="breadcrumb-link">لوحة القيادة</a>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="9,18 15,12 9,6"/></svg>
+                        <span class="breadcrumb-current">المواعيد</span>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <div class="search-bar" id="search-bar">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" placeholder="Search by patient, doctor..." id="search-input" aria-label="Search appointments">
+                    </div>
+                    <button class="btn-icon notification-btn" aria-label="Notifications">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span class="notification-dot"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ====== APPOINTMENTS PAGE ====== -->
+            <div class="appts-page">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <h1 class="page-title">المواعيد</h1>
+                        <p class="page-subtitle">Schedule and manage patient visits</p>
+                    </div>
+                    <div class="page-header-right">
+                        <a href="add-appointment.html" class="btn btn-primary" id="btn-new-appointment">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            حجز موعد
+                        </a>
+                    </div>
+                </div>
+
+                <!-- KPI Stats Row -->
+                <div class="appt-stats-row">
+                    <div class="appt-stat-card" style="--accent: var(--cyan-500); --accent-bg: var(--cyan-50);">
+                        <div class="astat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <div class="astat-data">
+                            <span class="astat-value">38</span>
+                            <span class="astat-label">Today's الإجمالي</span>
+                        </div>
+                    </div>
+                    <div class="appt-stat-card" style="--accent: var(--emerald-500); --accent-bg: var(--emerald-50);">
+                        <div class="astat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+                        </div>
+                        <div class="astat-data">
+                            <span class="astat-value">16</span>
+                            <span class="astat-label">مكتمل</span>
+                        </div>
+                    </div>
+                    <div class="appt-stat-card" style="--accent: var(--violet-500); --accent-bg: var(--violet-50);">
+                        <div class="astat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                        </div>
+                        <div class="astat-data">
+                            <span class="astat-value">17</span>
+                            <span class="astat-label">Upcoming</span>
+                        </div>
+                    </div>
+                    <div class="appt-stat-card" style="--accent: var(--amber-500); --accent-bg: var(--amber-50);">
+                        <div class="astat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        </div>
+                        <div class="astat-data">
+                            <span class="astat-value">5</span>
+                            <span class="astat-label">ملغى / لم يحضر</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View Toggle + التاريخ + Filters -->
+                <div class="appt-toolbar">
+                    <div class="appt-toolbar-left">
+                        <div class="view-toggle" role="tablist">
+                            <button class="view-btn active" data-view="list" role="tab" aria-selected="true" id="view-list">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                                List
+                            </button>
+                            <button class="view-btn" data-view="timeline" role="tab" aria-selected="false" id="view-timeline">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                الوقتline
+                            </button>
+                        </div>
+                        <div class="date-navigator">
+                            <button class="btn-icon-sm" id="date-prev" aria-label="Previous day">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="15,18 9,12 15,6"/></svg>
+                            </button>
+                            <button class="date-display-btn" id="date-current">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                <span id="date-text">Today, Aug 12, 2026</span>
+                            </button>
+                            <button class="btn-icon-sm" id="date-next" aria-label="Next day">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9,18 15,12 9,6"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="appt-toolbar-right">
+                        <select class="filter-select" id="filter-status" aria-label="Filter by status">
+                            <option value="">All الحالة</option>
+                            <option value="مجدول">مجدول</option>
+                            <option value="مؤكد">مؤكد</option>
+                            <option value="Checked In">Checked In</option>
+                            <option value="In Consultation">In Consultation</option>
+                            <option value="مكتمل">مكتمل</option>
+                            <option value="ملغى">ملغى</option>
+                            <option value="لم يحضر">لم يحضر</option>
+                        </select>
+                        <select class="filter-select" id="filter-doctor" aria-label="Filter by doctor">
+                            <option value="">All الأطباء</option>
+                            <option value="wilson">Dr. Sarah Wilson</option>
+                            <option value="chen">Dr. Li Chen</option>
+                            <option value="patel">Dr. Anita Patel</option>
+                            <option value="naser">Dr. Omar Naser</option>
+                        </select>
+                        <select class="filter-select" id="filter-source" aria-label="Filter by source">
+                            <option value="">All Sources</option>
+                            <option value="Online">Online</option>
+                            <option value="Offline">Offline</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ====== LIST VIEW ====== -->
+                <div class="appt-view" id="appt-list-view">
+                    <div class="card appt-table-card">
+                        <div class="table-responsive">
+                            <table class="appt-table" id="appt-table">
+                                <thead>
+                                    <tr>
+                                        <th>الوقت</th>
+                                        <th>المريض</th>
+                                        <th>الطبيب</th>
+                                        <th>السبب</th>
+                                        <th>Source</th>
+                                        <th>الحالة</th>
+                                        <th>إجراءs</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="appt-row" data-appt-id="a-001" data-status="مكتمل" data-doctor="wilson" data-source="Online">
+                                        <td>
+                                            <div class="time-cell">
+                                                <span class="time-start">08:00</span>
+                                                <span class="time-end">08:30 AM</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="table-patient-info">
+                                                <span class="patient-avatar-sm" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">RK</span>
+                                                <div>
+                                                    <span class="patient-name-cell">Ravi Kumar</span>
+                                                    <span class="patient-email-cell">PT-20210</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="doctor-cell">Dr. Sarah Wilson</span></td>
+                                        <td class="reason-cell">Annual Checkup</td>
+                                        <td><span class="source-badge online">Online</span></td>
+                                        <td><span class="appt-status-pill completed">مكتمل</span></td>
+                                        <td><div class="row-actions"><button class="btn-icon-sm btn-view-appt" data-appt-id="a-001" title="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm btn-status-appt" title="Update الحالة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button></div></td>
+                                    </tr>
+                                    <tr class="appt-row" data-appt-id="a-002" data-status="مكتمل" data-doctor="chen" data-source="Offline">
+                                        <td>
+                                            <div class="time-cell">
+                                                <span class="time-start">08:30</span>
+                                                <span class="time-end">09:00 AM</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="table-patient-info">
+                                                <span class="patient-avatar-sm" style="background: linear-gradient(135deg, var(--emerald-400), var(--emerald-600));">FN</span>
+                                                <div>
+                                                    <span class="patient-name-cell">Fatima Nasir</span>
+                                                    <span class="patient-email-cell">PT-20198</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="doctor-cell">Dr. Li Chen</span></td>
+                                        <td class="reason-cell">متابعة قلب</td>
+                                        <td><span class="source-badge offline">Offline</span></td>
+                                        <td><span class="appt-status-pill completed">مكتمل</span></td>
+                                        <td><div class="row-actions"><button class="btn-icon-sm btn-view-appt" data-appt-id="a-002" title="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm btn-status-appt" title="Update الحالة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button></div></td>
+                                    </tr>
+                                    <tr class="appt-row" data-appt-id="a-003" data-status="مؤكد" data-doctor="wilson" data-source="Online">
+                                        <td>
+                                            <div class="time-cell">
+                                                <span class="time-start">09:30</span>
+                                                <span class="time-end">10:00 AM</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="table-patient-info">
+                                                <span class="patient-avatar-sm" style="background: linear-gradient(135deg, var(--cyan-400), var(--cyan-600));">SM</span>
+                                                <div>
+                                                    <span class="patient-name-cell">Sarah Mitchell</span>
+                                                    <span class="patient-email-cell">PT-20241</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="doctor-cell">Dr. Sarah Wilson</span></td>
+                                        <td class="reason-cell">فحص عام</td>
+                                        <td><span class="source-badge online">Online</span></td>
+                                        <td><span class="appt-status-pill confirmed">مؤكد</span></td>
+                                        <td><div class="row-actions"><button class="btn-icon-sm btn-view-appt" data-appt-id="a-003" title="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm btn-status-appt" title="Update الحالة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button></div></td>
+                                    </tr>
+                                    <tr class="appt-row" data-appt-id="a-004" data-status="مجدول" data-doctor="chen" data-source="Online">
+                                        <td>
+                                            <div class="time-cell">
+                                                <span class="time-start">10:15</span>
+                                                <span class="time-end">10:45 AM</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="table-patient-info">
+                                                <span class="patient-avatar-sm" style="background: linear-gradient(135deg, var(--violet-400), var(--violet-600));">JR</span>
+                                                <div>
+                                                    <span class="patient-name-cell">James Rodriguez</span>
+                                                    <span class="patient-email-cell">PT-20239</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="doctor-cell">Dr. Li Chen</span></td>
+                                        <td class="reason-cell">أمراض القلب Consult</td>
+                                        <td><span class="source-badge online">Online</span></td>
+                                        <td><span class="appt-status-pill scheduled">مجدول</span></td>
+                                        <td><div class="row-actions"><button class="btn-icon-sm btn-view-appt" data-appt-id="a-004" title="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm btn-status-appt" title="Update الحالة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button></div></td>
+                                    </tr>
+                                    <tr class="appt-row" data-appt-id="a-005" data-status="Checked In" data-doctor="patel" data-source="Offline">
+                                        <td>
+                                            <div class="time-cell">
+                                                <span class="time-start">11:00</span>
+                                                <span class="time-end">11:30 AM</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="table-patient-info">
+                                                <span class="patient-avatar-sm" style="background: linear-gradient(135deg, var(--emerald-400), var(--emerald-600));">EK</span>
+                                                <div>
+                                                    <span class="patient-name-cell">Emily Kowalski</span>
+                                                    <span class="patient-email-cell">PT-20235</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="doctor-cell">Dr. Anita Patel</span></td>
+                                        <td class="reason-cell">تنظيف أسنان</td>
+                                        <td><span class="source-badge offline">Offline</span></td>
+                                        <td><span class="appt-status-pill checked-in">Checked In</span></td>
+                                        <td><div class="row-actions"><button class="btn-icon-sm btn-view-appt" data-appt-id="a-005" title="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm btn-status-appt" title="Update الحالة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button></div></td>
+                                    </tr>
+                                    <tr class="appt-row" data-appt-id="a-006" data-status="In Consultation" data-doctor="naser" data-source="Online">
+                                        <td>
+                                            <div class="time-cell">
+                                                <span class="time-start">11:30</span>
+                                                <span class="time-end">12:00 PM</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="table-patient-info">
+                                                <span class="patient-avatar-sm" style="background: linear-gradient(135deg, var(--amber-400), var(--amber-600));">MH</span>
+                                                <div>
+                                                    <span class="patient-name-cell">Michael Huang</span>
+                                                    <span class="patient-email-cell">PT-20230</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="doctor-cell">Dr. Omar Naser</span></td>
+                                        <td class="reason-cell">استشارة جلدية</td>
+                                        <td><span class="source-badge online">Online</span></td>
+                                        <td><span class="appt-status-pill in-consultation">In Consultation</span></td>
+                                        <td><div class="row-actions"><button class="btn-icon-sm btn-view-appt" data-appt-id="a-006" title="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm btn-status-appt" title="Update الحالة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button></div></td>
+                                    </tr>
+                                    <tr class="appt-row" data-appt-id="a-007" data-status="مجدول" data-doctor="wilson" data-source="Online">
+                                        <td>
+                                            <div class="time-cell">
+                                                <span class="time-start">01:30</span>
+                                                <span class="time-end">02:00 PM</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="table-patient-info">
+                                                <span class="patient-avatar-sm" style="background: linear-gradient(135deg, var(--rose-400), var(--rose-600));">LA</span>
+                                                <div>
+                                                    <span class="patient-name-cell">Laura Adams</span>
+                                                    <span class="patient-email-cell">PT-20228</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="doctor-cell">Dr. Sarah Wilson</span></td>
+                                        <td class="reason-cell">طب أطفال Follow-up</td>
+                                        <td><span class="source-badge online">Online</span></td>
+                                        <td><span class="appt-status-pill scheduled">مجدول</span></td>
+                                        <td><div class="row-actions"><button class="btn-icon-sm btn-view-appt" data-appt-id="a-007" title="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm btn-status-appt" title="Update الحالة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button></div></td>
+                                    </tr>
+                                    <tr class="appt-row" data-appt-id="a-008" data-status="ملغى" data-doctor="patel" data-source="Online">
+                                        <td>
+                                            <div class="time-cell">
+                                                <span class="time-start">02:00</span>
+                                                <span class="time-end">02:30 PM</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="table-patient-info">
+                                                <span class="patient-avatar-sm" style="background: linear-gradient(135deg, var(--cyan-400), var(--teal-600));">AO</span>
+                                                <div>
+                                                    <span class="patient-name-cell">Ahmed Omar</span>
+                                                    <span class="patient-email-cell">PT-20225</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="doctor-cell">Dr. Anita Patel</span></td>
+                                        <td class="reason-cell">Dental Restoration</td>
+                                        <td><span class="source-badge online">Online</span></td>
+                                        <td><span class="appt-status-pill cancelled">ملغى</span></td>
+                                        <td><div class="row-actions"><button class="btn-icon-sm btn-view-appt" data-appt-id="a-008" title="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm btn-status-appt" title="Update الحالة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button></div></td>
+                                    </tr>
+                                    <tr class="appt-row" data-appt-id="a-009" data-status="لم يحضر" data-doctor="naser" data-source="Offline">
+                                        <td>
+                                            <div class="time-cell">
+                                                <span class="time-start">03:00</span>
+                                                <span class="time-end">03:30 PM</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="table-patient-info">
+                                                <span class="patient-avatar-sm" style="background: linear-gradient(135deg, #f472b6, #db2777);">TP</span>
+                                                <div>
+                                                    <span class="patient-name-cell">Tina Petrova</span>
+                                                    <span class="patient-email-cell">PT-20215</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="doctor-cell">Dr. Omar Naser</span></td>
+                                        <td class="reason-cell">Skin Allergy Consult</td>
+                                        <td><span class="source-badge offline">Offline</span></td>
+                                        <td><span class="appt-status-pill no-show">لم يحضر</span></td>
+                                        <td><div class="row-actions"><button class="btn-icon-sm btn-view-appt" data-appt-id="a-009" title="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm btn-status-appt" title="Update الحالة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button></div></td>
+                                    </tr>
+                                    <tr class="appt-row" data-appt-id="a-010" data-status="مجدول" data-doctor="wilson" data-source="Online">
+                                        <td>
+                                            <div class="time-cell">
+                                                <span class="time-start">04:00</span>
+                                                <span class="time-end">04:30 PM</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="table-patient-info">
+                                                <span class="patient-avatar-sm" style="background: linear-gradient(135deg, #34d399, #059669);">YT</span>
+                                                <div>
+                                                    <span class="patient-name-cell">Yuki Tanaka</span>
+                                                    <span class="patient-email-cell">PT-20244</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="doctor-cell">Dr. Sarah Wilson</span></td>
+                                        <td class="reason-cell">Wellness Assessment</td>
+                                        <td><span class="source-badge online">Online</span></td>
+                                        <td><span class="appt-status-pill scheduled">مجدول</span></td>
+                                        <td><div class="row-actions"><button class="btn-icon-sm btn-view-appt" data-appt-id="a-010" title="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm btn-status-appt" title="Update الحالة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button></div></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== TIMELINE VIEW ====== -->
+                <div class="appt-view hidden" id="appt-timeline-view">
+                    <div class="timeline-grid">
+                        <!-- الطبيب columns -->
+                        <div class="timeline-column">
+                            <div class="timeline-col-header">
+                                <div class="tl-doctor-avatar" style="background: linear-gradient(135deg, var(--cyan-400), var(--teal-600));">SW</div>
+                                <div>
+                                    <span class="tl-doctor-name">Dr. Sarah Wilson</span>
+                                    <span class="tl-doctor-spec">طب عام</span>
+                                </div>
+                            </div>
+                            <div class="timeline-slots">
+                                <div class="tl-slot completed" style="--slot-top: 0; --slot-height: 1;">
+                                    <span class="tl-time">08:00 – 08:30</span>
+                                    <span class="tl-patient">Ravi Kumar</span>
+                                    <span class="tl-reason">Annual Checkup</span>
+                                    <span class="tl-pill completed">مكتمل</span>
+                                </div>
+                                <div class="tl-slot confirmed" style="--slot-top: 3; --slot-height: 1;">
+                                    <span class="tl-time">09:30 – 10:00</span>
+                                    <span class="tl-patient">Sarah Mitchell</span>
+                                    <span class="tl-reason">فحص عام</span>
+                                    <span class="tl-pill confirmed">مؤكد</span>
+                                </div>
+                                <div class="tl-slot scheduled" style="--slot-top: 11; --slot-height: 1;">
+                                    <span class="tl-time">01:30 – 02:00</span>
+                                    <span class="tl-patient">Laura Adams</span>
+                                    <span class="tl-reason">طب أطفال Follow-up</span>
+                                    <span class="tl-pill scheduled">مجدول</span>
+                                </div>
+                                <div class="tl-slot scheduled" style="--slot-top: 16; --slot-height: 1;">
+                                    <span class="tl-time">04:00 – 04:30</span>
+                                    <span class="tl-patient">Yuki Tanaka</span>
+                                    <span class="tl-reason">Wellness Assessment</span>
+                                    <span class="tl-pill scheduled">مجدول</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-column">
+                            <div class="timeline-col-header">
+                                <div class="tl-doctor-avatar" style="background: linear-gradient(135deg, var(--violet-400), var(--violet-600));">LC</div>
+                                <div>
+                                    <span class="tl-doctor-name">Dr. Li Chen</span>
+                                    <span class="tl-doctor-spec">أمراض القلب</span>
+                                </div>
+                            </div>
+                            <div class="timeline-slots">
+                                <div class="tl-slot completed" style="--slot-top: 1; --slot-height: 1;">
+                                    <span class="tl-time">08:30 – 09:00</span>
+                                    <span class="tl-patient">Fatima Nasir</span>
+                                    <span class="tl-reason">متابعة قلب</span>
+                                    <span class="tl-pill completed">مكتمل</span>
+                                </div>
+                                <div class="tl-slot scheduled" style="--slot-top: 4.5; --slot-height: 1;">
+                                    <span class="tl-time">10:15 – 10:45</span>
+                                    <span class="tl-patient">James Rodriguez</span>
+                                    <span class="tl-reason">أمراض القلب Consult</span>
+                                    <span class="tl-pill scheduled">مجدول</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-column">
+                            <div class="timeline-col-header">
+                                <div class="tl-doctor-avatar" style="background: linear-gradient(135deg, var(--emerald-400), var(--emerald-600));">AP</div>
+                                <div>
+                                    <span class="tl-doctor-name">Dr. Anita Patel</span>
+                                    <span class="tl-doctor-spec">طب الأسنان</span>
+                                </div>
+                            </div>
+                            <div class="timeline-slots">
+                                <div class="tl-slot checked-in" style="--slot-top: 6; --slot-height: 1;">
+                                    <span class="tl-time">11:00 – 11:30</span>
+                                    <span class="tl-patient">Emily Kowalski</span>
+                                    <span class="tl-reason">تنظيف أسنان</span>
+                                    <span class="tl-pill checked-in">Checked In</span>
+                                </div>
+                                <div class="tl-slot cancelled" style="--slot-top: 12; --slot-height: 1;">
+                                    <span class="tl-time">02:00 – 02:30</span>
+                                    <span class="tl-patient">Ahmed Omar</span>
+                                    <span class="tl-reason">Dental Restoration</span>
+                                    <span class="tl-pill cancelled">ملغى</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-column">
+                            <div class="timeline-col-header">
+                                <div class="tl-doctor-avatar" style="background: linear-gradient(135deg, var(--amber-400), var(--amber-600));">ON</div>
+                                <div>
+                                    <span class="tl-doctor-name">Dr. Omar Naser</span>
+                                    <span class="tl-doctor-spec">الأمراض الجلدية</span>
+                                </div>
+                            </div>
+                            <div class="timeline-slots">
+                                <div class="tl-slot in-consultation" style="--slot-top: 7; --slot-height: 1;">
+                                    <span class="tl-time">11:30 – 12:00</span>
+                                    <span class="tl-patient">Michael Huang</span>
+                                    <span class="tl-reason">استشارة جلدية</span>
+                                    <span class="tl-pill in-consultation">In Consultation</span>
+                                </div>
+                                <div class="tl-slot no-show" style="--slot-top: 14; --slot-height: 1;">
+                                    <span class="tl-time">03:00 – 03:30</span>
+                                    <span class="tl-patient">Tina Petrova</span>
+                                    <span class="tl-reason">Skin Allergy Consult</span>
+                                    <span class="tl-pill no-show">لم يحضر</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== APPOINTMENT DETAIL DRAWER ====== -->
+                <div class="appt-drawer-overlay hidden" id="appt-drawer-overlay"></div>
+                <div class="appt-drawer hidden" id="appt-drawer">
+                    <div class="drawer-header">
+                        <h2 class="drawer-title">Appointment Details</h2>
+                        <button class="btn-icon" id="btn-close-drawer" aria-label="Close">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <div class="drawer-body">
+                        <!-- الحالة Banner -->
+                        <div class="drawer-status-banner" id="drawer-status-banner">
+                            <span class="drawer-status-text" id="drawer-status-text">مؤكد</span>
+                        </div>
+
+                        <!-- الوقت Block -->
+                        <div class="drawer-section">
+                            <div class="drawer-time-block">
+                                <div class="dtb-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                                </div>
+                                <div>
+                                    <span class="dtb-date" id="drawer-date">Tuesday, August 12, 2026</span>
+                                    <span class="dtb-time" id="drawer-time">09:30 AM – 10:00 AM</span>
+                                    <span class="dtb-duration">30 min</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- المريض -->
+                        <div class="drawer-section">
+                            <h3 class="drawer-section-title">المريض</h3>
+                            <div class="drawer-person-card">
+                                <span class="patient-avatar-sm" id="drawer-patient-avatar" style="background: linear-gradient(135deg, var(--cyan-400), var(--cyan-600));">SM</span>
+                                <div>
+                                    <span class="drawer-person-name" id="drawer-patient-name">Sarah Mitchell</span>
+                                    <span class="drawer-person-sub" id="drawer-patient-id">PT-20241 • Female • 34 yrs</span>
+                                </div>
+                                <a href="patients.html" class="btn btn-outline btn-sm">View Profile</a>
+                            </div>
+                        </div>
+
+                        <!-- الطبيب -->
+                        <div class="drawer-section">
+                            <h3 class="drawer-section-title">الطبيب</h3>
+                            <div class="drawer-person-card">
+                                <span class="patient-avatar-sm" id="drawer-doctor-avatar" style="background: linear-gradient(135deg, var(--cyan-400), var(--teal-600));">SW</span>
+                                <div>
+                                    <span class="drawer-person-name" id="drawer-doctor-name">Dr. Sarah Wilson</span>
+                                    <span class="drawer-person-sub" id="drawer-doctor-spec">طب عام • Main Branch</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- السبب & Notes -->
+                        <div class="drawer-section">
+                            <h3 class="drawer-section-title">Visit Details</h3>
+                            <div class="drawer-field">
+                                <span class="drawer-field-label">السبب</span>
+                                <span class="drawer-field-value" id="drawer-reason">فحص عام</span>
+                            </div>
+                            <div class="drawer-field">
+                                <span class="drawer-field-label">Booking Source</span>
+                                <span class="drawer-field-value" id="drawer-source">Online</span>
+                            </div>
+                            <div class="drawer-field">
+                                <span class="drawer-field-label">Notes</span>
+                                <span class="drawer-field-value" id="drawer-notes">المريض requested morning slot. First visit in 3 months.</span>
+                            </div>
+                        </div>
+
+                        <!-- الحالة History -->
+                        <div class="drawer-section">
+                            <h3 class="drawer-section-title">الحالة History</h3>
+                            <div class="status-history">
+                                <div class="sh-item">
+                                    <div class="sh-dot" style="background: var(--emerald-500);"></div>
+                                    <div class="sh-content">
+                                        <span class="sh-status">مؤكد</span>
+                                        <span class="sh-meta">by Dr. Wilson • Aug 11, 2026 at 3:45 PM</span>
+                                    </div>
+                                </div>
+                                <div class="sh-item">
+                                    <div class="sh-dot" style="background: var(--violet-500);"></div>
+                                    <div class="sh-content">
+                                        <span class="sh-status">مجدول</span>
+                                        <span class="sh-meta">by System (Online) • Aug 10, 2026 at 9:12 AM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drawer Footer إجراءs -->
+                    <div class="drawer-footer">
+                        <button class="btn btn-outline" id="drawer-btn-cancel">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            إلغاء
+                        </button>
+                        <button class="btn btn-outline" id="drawer-btn-reschedule">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            Reschedule
+                        </button>
+                        <button class="btn btn-primary" id="drawer-btn-checkin">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                            Check In
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/appointments.js"></script>
+</body>
+</html>

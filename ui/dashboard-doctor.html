@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة القيادة - طبيب | كلينيك برو</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css?v=2">
+    <style>
+        .doctor-schedule {
+            grid-column: 1 / -1;
+        }
+        .action-btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.75rem;
+            border-radius: var(--radius-md);
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .action-btn-sm:hover {
+            background: var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2" style="background: var(--emerald-500);"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-layout">
+        <!-- ====== SIDEBAR ====== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <rect x="2" y="10" width="24" height="8" rx="2" fill="currentColor" opacity="0.9"/>
+                            <rect x="10" y="2" width="8" height="24" rx="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">كلينيك برو</span>
+                        <span class="logo-subtitle">نظام الإدارة</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">الرئيسية</span>
+                    <a href="dashboard-doctor.html" class="nav-item active">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                        <span>لوحة القيادة</span>
+                    </a>
+                    <a href="appointments.html" class="nav-item">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>مواعيدي</span>
+                        <span class="nav-badge">5</span>
+                    </a>
+                    <a href="patients.html" class="nav-item">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>مرضاي</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <span>SW</span>
+                        <span class="status-dot online"></span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">د. سارة</span>
+                        <span class="user-role">طبيب</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ====== MAIN CONTENT ====== -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="btn-icon mobile-menu-toggle" id="mobile-menu-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div class="greeting">
+                        <h1>مرحباً، د. سارة</h1>
+                        <p>إليك جدول مواعيدك لهذا اليوم</p>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <div class="search-bar">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" placeholder="ابحث عن مريض...">
+                    </div>
+                    <button class="btn-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- KPI Cards Row -->
+                <section class="kpi-row">
+                    <div class="kpi-card" style="--accent: var(--emerald-500); --accent-light: var(--emerald-50);">
+                        <div class="kpi-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-label">مواعيد اليوم</span>
+                            <span class="kpi-value">12</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card" style="--accent: var(--cyan-500); --accent-light: var(--cyan-50);">
+                        <div class="kpi-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-label">مرضى جدد</span>
+                            <span class="kpi-value">3</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card" style="--accent: var(--violet-500); --accent-light: var(--violet-50);">
+                        <div class="kpi-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-label">الاستشارات المكتملة</span>
+                            <span class="kpi-value">4</span>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="dashboard-grid">
+                    <!-- Today's Schedule -->
+                    <section class="card doctor-schedule">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">جدول اليوم</h2>
+                                <p class="card-subtitle">مرضاك المجدولين لهذا اليوم</p>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>الوقت</th>
+                                        <th>المريض</th>
+                                        <th>السبب</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>09:00 ص</strong></td>
+                                        <td>
+                                            <div class="table-patient">
+                                                <span class="mini-avatar" style="background: var(--blue-50); color: var(--blue-600);">أع</span>
+                                                أحمد علي
+                                            </div>
+                                        </td>
+                                        <td>فحص روتيني</td>
+                                        <td><span class="status-badge paid">مكتمل</span></td>
+                                        <td><button class="btn-outline btn-sm" disabled>اكتمل</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>10:30 ص</strong></td>
+                                        <td>
+                                            <div class="table-patient">
+                                                <span class="mini-avatar" style="background: var(--rose-50); color: var(--rose-600);">فم</span>
+                                                فاطمة محمد
+                                            </div>
+                                        </td>
+                                        <td>متابعة ضغط الدم</td>
+                                        <td><span class="status-badge partial">في الانتظار</span></td>
+                                        <td><a href="#" class="action-btn-sm">بدء زيارة</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>11:15 ص</strong></td>
+                                        <td>
+                                            <div class="table-patient">
+                                                <span class="mini-avatar" style="background: var(--emerald-50); color: var(--emerald-600);">سع</span>
+                                                سالم عبدالله
+                                            </div>
+                                        </td>
+                                        <td>استشارة طبية</td>
+                                        <td><span class="status-badge pending">مجدول</span></td>
+                                        <td><a href="#" class="action-btn-sm" style="opacity: 0.5;">بدء زيارة</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Quick Actions -->
+                    <section class="card card-quick-actions" style="grid-column: 1 / -1;">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">إجراءات سريعة</h2>
+                            </div>
+                        </div>
+                        <div class="quick-actions-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                            <button class="quick-action">
+                                <div class="qa-icon" style="background: linear-gradient(135deg, var(--emerald-400), var(--emerald-600));">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                </div>
+                                <span>إضافة ملاحظة طبية</span>
+                            </button>
+                            <button class="quick-action">
+                                <div class="qa-icon" style="background: linear-gradient(135deg, var(--cyan-400), var(--cyan-600));">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                                </div>
+                                <span>وصفة طبية جديدة</span>
+                            </button>
+                            <button class="quick-action">
+                                <div class="qa-icon" style="background: linear-gradient(135deg, var(--violet-400), var(--violet-600));">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                </div>
+                                <span>طلب تحاليل</span>
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

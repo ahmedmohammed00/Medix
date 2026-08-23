@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Appointment | كلينيك برو</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+    <style>
+        body {
+            background-color: var(--bg-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .booking-container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+        .public-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+        .public-logo svg {
+            color: var(--cyan-400);
+        }
+        .public-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+        .step-title {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .step-number {
+            background: linear-gradient(135deg, var(--cyan-400), var(--cyan-600));
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        .time-slot {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .time-slot:hover {
+            border-color: var(--cyan-400);
+            color: var(--text-primary);
+        }
+        .time-slot.selected {
+            background: var(--cyan-500);
+            border-color: var(--cyan-500);
+            color: #fff;
+        }
+        .time-slot.unavailable {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        .loading-slots {
+            color: var(--text-tertiary);
+            font-style: italic;
+        }
+        #selectedالوقت {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2" style="background: var(--violet-500); right: -10%; top: -10%;"></div>
+    </div>
+
+    <div class="booking-container">
+        <div class="public-logo">
+            <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+                <rect x="2" y="10" width="24" height="8" rx="2" fill="currentColor" opacity="0.9"/>
+                <rect x="10" y="2" width="8" height="24" rx="2" fill="currentColor"/>
+            </svg>
+            <h1>كلينيك برو Booking</h1>
+        </div>
+
+        <form id="publicBookingForm" onsubmit="handleBooking(event)">
+            <!-- Step 1: الطبيب -->
+            <div class="form-section mb-6">
+                <div class="step-title">
+                    <span class="step-number">1</span>
+                    Select الطبيب
+                </div>
+                <div class="form-group">
+                    <select class="form-select" id="doctorId" name="doctorId" required>
+                        <option value="" disabled selected>Choose a specialist...</option>
+                        <option value="d1">د. أحمد Hassan (أمراض القلب)</option>
+                        <option value="d2">Dr. Sarah Mitchell (الأمراض الجلدية)</option>
+                        <option value="d3">Dr. Omar Khalil (طب عام)</option>
+                        <option value="d4">Dr. Lina Farouk (طب أطفال)</option>
+                        <option value="d5">Dr. James Wilson (Orthopedics)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Step 2: التاريخ & الوقت -->
+            <div class="form-section mb-6">
+                <div class="step-title">
+                    <span class="step-number">2</span>
+                    Select التاريخ & الوقت
+                </div>
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label class="form-label" for="date">التاريخ</label>
+                        <input type="date" class="form-input" id="date" name="date" required>
+                    </div>
+                </div>
+                
+                <div class="form-group mt-4">
+                    <label class="form-label">Available الوقتs</label>
+                    <div id="timeSlotsContainer" class="time-slots">
+                        <span class="loading-slots">Please select a doctor and date first.</span>
+                    </div>
+                    <input type="text" id="selectedالوقت" name="time" required>
+                </div>
+            </div>
+
+            <!-- Step 3: المريض Info -->
+            <div class="form-section mb-6">
+                <div class="step-title">
+                    <span class="step-number">3</span>
+                    Your Details
+                </div>
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label class="form-label" for="patientالاسم">Full الاسم</label>
+                        <input type="text" class="form-input" id="patientالاسم" name="patientالاسم" required>
+                    </div>
+                    <div class="form-group flex-1">
+                        <label class="form-label" for="patientالهاتف">الهاتف Number</label>
+                        <input type="tel" class="form-input" id="patientالهاتف" name="patientالهاتف" required>
+                    </div>
+                </div>
+                <div class="form-group mt-4">
+                    <label class="form-label" for="patientالبريد">البريد Address</label>
+                    <input type="email" class="form-input" id="patientالبريد" name="patientالبريد" required>
+                </div>
+                <div class="form-group mt-4">
+                    <label class="form-label" for="reason">السبب for Visit</label>
+                    <input type="text" class="form-input" id="reason" name="reason" placeholder="e.g. Checkup, Consultation" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full" style="padding: 1rem; font-size: 1.1rem; justify-content: center;">
+                Confirm Booking
+            </button>
+        </form>
+    </div>
+
+    <script>
+        // Mock Data — available time slots per doctor
+        const mockSlots = {
+            'd1': ['09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '02:00 PM', '02:30 PM', '03:00 PM'],
+            'd2': ['08:00 AM', '08:30 AM', '09:00 AM', '11:00 AM', '11:30 AM', '01:00 PM', '01:30 PM'],
+            'd3': ['10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '03:00 PM', '03:30 PM', '04:00 PM', '04:30 PM'],
+            'd4': ['09:00 AM', '09:30 AM', '10:00 AM', '01:00 PM', '01:30 PM', '02:00 PM'],
+            'd5': ['08:30 AM', '09:00 AM', '09:30 AM', '10:00 AM', '02:00 PM', '02:30 PM', '03:00 PM', '03:30 PM', '04:00 PM']
+        };
+
+        // Simulate some slots being taken
+        const takenSlots = ['10:00 AM', '02:00 PM'];
+
+        const doctorSelect = document.getElementById('doctorId');
+        const dateInput = document.getElementById('date');
+        const slotsContainer = document.getElementById('timeSlotsContainer');
+        const timeInput = document.getElementById('selectedالوقت');
+
+        // Set min date to today
+        const today = new التاريخ().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        function fetchSlots() {
+            const doctorId = doctorSelect.value;
+            const date = dateInput.value;
+            timeInput.value = '';
+
+            if (!doctorId || !date) {
+                slotsContainer.innerHTML = '<span class="loading-slots">Please select a doctor and date first.</span>';
+                return;
+            }
+
+            slotsContainer.innerHTML = '<span class="loading-slots">Checking availability...</span>';
+
+            // Simulate network delay
+            setالوقتout(() => {
+                const slots = mockSlots[doctorId] || [];
+                if (slots.length === 0) {
+                    slotsContainer.innerHTML = '<span class="loading-slots" style="color: var(--error-color);">No slots available on this date.</span>';
+                    return;
+                }
+
+                slotsContainer.innerHTML = '';
+                slots.forEach(time => {
+                    const div = document.createElement('div');
+                    div.classالاسم = 'time-slot';
+                    div.textContent = time;
+
+                    if (takenSlots.includes(time)) {
+                        div.classList.add('unavailable');
+                        div.title = 'Already booked';
+                    } else {
+                        div.onclick = () => selectSlot(div, time);
+                    }
+
+                    slotsContainer.appendChild(div);
+                });
+            }, 500);
+        }
+
+        function selectSlot(element, time) {
+            document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            timeInput.value = time;
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            if (!timeInput.value) {
+                alert('Please select a time slot.');
+                return;
+            }
+            window.location.href = 'booking-success.html';
+        }
+
+        doctorSelect.addEventListener('change', fetchSlots);
+        dateInput.addEventListener('change', fetchSlots);
+    </script>
+</body>
+</html>

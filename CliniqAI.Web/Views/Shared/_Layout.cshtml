@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CliniqAI</title>
+    
+    <!-- Tailwind CSS (CDN for rapid prototyping) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind config for custom branding -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6', // Trust Blue
+                        secondary: '#10B981', // Medical Green
+                        surface: '#FFFFFF',
+                        background: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-background text-slate-800 min-h-screen flex">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 glass shadow-soft fixed h-full flex flex-col z-10 border-r border-slate-200">
+        <div class="p-6 flex items-center gap-3">
+            <div class="bg-primary/10 p-2 rounded-xl text-primary">
+                <i data-lucide="activity" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xl font-bold text-slate-900 tracking-tight">CliniqAI</span>
+        </div>
+        
+        <nav class="flex-1 px-4 space-y-1 mt-4">
+            <a asp-controller="Home" asp-action="Index" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-medium transition-colors">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium transition-colors">
+                <i data-lucide="users" class="w-5 h-5"></i> Patients
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium transition-colors">
+                <i data-lucide="stethoscope" class="w-5 h-5"></i> Doctors
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium transition-colors">
+                <i data-lucide="calendar" class="w-5 h-5"></i> Appointments
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium transition-colors">
+                <i data-lucide="building" class="w-5 h-5"></i> Branches
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-slate-200">
+            <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-slate-50 cursor-pointer hover:bg-slate-100 transition-colors">
+                <img src="https://ui-avatars.com/api/?name=Dr+Smith&background=3B82F6&color=fff" class="w-8 h-8 rounded-full" alt="Avatar" />
+                <div class="flex-1 overflow-hidden">
+                    <p class="text-sm font-medium text-slate-900 truncate">Dr. Smith</p>
+                    <p class="text-xs text-slate-500 truncate">Downtown Clinic</p>
+                </div>
+                <i data-lucide="log-out" class="w-4 h-4 text-slate-400 hover:text-red-500 transition-colors"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 ml-64 min-h-screen flex flex-col">
+        <!-- Top Header -->
+        <header class="glass sticky top-0 z-10 border-b border-slate-200 px-8 py-4 flex items-center justify-between">
+            <h2 class="text-xl font-semibold text-slate-800">@ViewData["Title"]</h2>
+            
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" placeholder="Search anything..." class="pl-9 pr-4 py-2 bg-slate-100 border-none rounded-full text-sm focus:ring-2 focus:ring-primary/20 outline-none w-64 transition-all" />
+                </div>
+                <button class="relative p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                    <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="p-8 flex-1">
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

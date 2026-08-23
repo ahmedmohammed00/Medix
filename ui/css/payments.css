@@ -1,0 +1,83 @@
+/* ============================================================
+   PAYMENTS MODULE — Styles
+   Extends index.css design system
+   ============================================================ */
+
+/* Payment Method Badges */
+.method-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+}
+
+.method-badge::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.method-badge.card {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--indigo-700);
+}
+.method-badge.card::before { background: var(--indigo-500); }
+
+.method-badge.cash {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--emerald-700);
+}
+.method-badge.cash::before { background: var(--emerald-500); }
+
+.method-badge.bank {
+    background: rgba(14, 165, 233, 0.1);
+    color: var(--sky-700);
+}
+.method-badge.bank::before { background: var(--sky-500); }
+
+.method-badge.online {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--amber-700);
+}
+.method-badge.online::before { background: var(--amber-500); }
+
+/* Receipt Drawer Specifics */
+#receipt-banner {
+    background: var(--surface-solid);
+    border-bottom: 1px dashed var(--border);
+}
+
+#receipt-status.completed {
+    color: var(--emerald-600);
+}
+#receipt-status.pending {
+    color: var(--amber-600);
+}
+#receipt-status.refunded {
+    color: var(--rose-600);
+}
+
+.drawer-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.drawer-field-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.drawer-field-value {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
