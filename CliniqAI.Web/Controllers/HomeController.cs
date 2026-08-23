@@ -1,13 +1,24 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using CliniqAI.Web.Models;
 
 namespace CliniqAI.Web.Controllers;
 
 public class HomeController : Controller
 {
+    [Authorize]
     public IActionResult Index()
     {
+        if (User.IsInRole("Doctor"))
+        {
+            return View("Doctor");
+        }
+        else if (User.IsInRole("Receptionist"))
+        {
+            return View("Receptionist");
+        }
+        
         return View();
     }
 

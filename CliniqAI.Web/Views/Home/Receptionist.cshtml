@@ -1,0 +1,192 @@
+@{
+    ViewData["Title"] = "لوحة الاستقبال";
+    ViewData["PageHeader"] = "مرحباً، موظف الاستقبال";
+    ViewData["PageSubHeader"] = "نظرة عامة على العيادة اليوم";
+}
+
+<!-- KPI Cards Row -->
+<section class="kpi-row">
+    <div class="kpi-card" style="--accent: var(--cyan-500); --accent-light: var(--cyan-50);">
+        <div class="kpi-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="kpi-content">
+            <span class="kpi-label">إجمالي مواعيد اليوم</span>
+            <span class="kpi-value">38</span>
+        </div>
+    </div>
+
+    <div class="kpi-card" style="--accent: var(--amber-500); --accent-light: var(--amber-50);">
+        <div class="kpi-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="kpi-content">
+            <span class="kpi-label">مرضى في الانتظار</span>
+            <span class="kpi-value">5</span>
+        </div>
+    </div>
+
+    <div class="kpi-card" style="--accent: var(--emerald-500); --accent-light: var(--emerald-50);">
+        <div class="kpi-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="kpi-content">
+            <span class="kpi-label">المدفوعات المستلمة</span>
+            <span class="kpi-value kpi-currency">$1,450</span>
+        </div>
+    </div>
+</section>
+
+<div class="dashboard-grid">
+    <!-- Live Appointments -->
+    <section class="card" style="grid-column: span 2;">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">مواعيد الاستقبال</h2>
+                <p class="card-subtitle">إدارة تدفق المرضى للعيادة</p>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>الوقت</th>
+                        <th>المريض</th>
+                        <th>الطبيب المعالج</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>10:30 ص</strong></td>
+                        <td>
+                            <div class="table-patient">
+                                <span class="mini-avatar" style="background: var(--blue-50); color: var(--blue-600);">أع</span>
+                                أحمد علي
+                            </div>
+                        </td>
+                        <td>د. سارة (طب عام)</td>
+                        <td><span class="status-badge partial">في الانتظار</span></td>
+                        <td><a href="#" class="action-btn-sm primary">توجيه للعيادة</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>10:45 ص</strong></td>
+                        <td>
+                            <div class="table-patient">
+                                <span class="mini-avatar" style="background: var(--rose-50); color: var(--rose-600);">نم</span>
+                                نورة محمود
+                            </div>
+                        </td>
+                        <td>د. لي (أمراض القلب)</td>
+                        <td><span class="status-badge partial">في الانتظار</span></td>
+                        <td><a href="#" class="action-btn-sm primary">توجيه للعيادة</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>11:00 ص</strong></td>
+                        <td>
+                            <div class="table-patient">
+                                <span class="mini-avatar" style="background: var(--emerald-50); color: var(--emerald-600);">سع</span>
+                                سالم عبدالله
+                            </div>
+                        </td>
+                        <td>د. سارة (طب عام)</td>
+                        <td><span class="status-badge pending">مجدول</span></td>
+                        <td><a href="#" class="action-btn-sm">تسجيل حضور</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>11:15 ص</strong></td>
+                        <td>
+                            <div class="table-patient">
+                                <span class="mini-avatar" style="background: var(--amber-50); color: var(--amber-600);">مح</span>
+                                محمد حسن
+                            </div>
+                        </td>
+                        <td>د. أنيتا (طب الأسنان)</td>
+                        <td><span class="status-badge cancelled">متأخر</span></td>
+                        <td><a href="#" class="action-btn-sm">تسجيل حضور</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Recent Invoices (Pending) -->
+    <section class="card card-invoices">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">فواتير قيد الانتظار</h2>
+                <p class="card-subtitle">المرضى المطلوب منهم الدفع</p>
+            </div>
+        </div>
+        <div class="invoices-table-wrap">
+            <table class="invoices-table">
+                <thead>
+                    <tr>
+                        <th>المريض</th>
+                        <th>المبلغ</th>
+                        <th>إجراء</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="table-patient">
+                                جيمس رودريغيز
+                            </div>
+                        </td>
+                        <td class="amount">$120.00</td>
+                        <td><a href="#" class="action-btn-sm primary">تحصيل</a></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="table-patient">
+                                مايكل هوانغ
+                            </div>
+                        </td>
+                        <td class="amount">$45.00</td>
+                        <td><a href="#" class="action-btn-sm primary">تحصيل</a></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="table-patient">
+                                سارة متشل
+                            </div>
+                        </td>
+                        <td class="amount">$250.00</td>
+                        <td><a href="#" class="action-btn-sm primary">تحصيل</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="card card-quick-actions" style="grid-column: 1 / -1;">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">إجراءات سريعة</h2>
+            </div>
+        </div>
+        <div class="quick-actions-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            <button class="quick-action">
+                <div class="qa-icon" style="background: linear-gradient(135deg, var(--cyan-400), var(--cyan-600));">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                </div>
+                <span>تسجيل مريض جديد</span>
+            </button>
+            <button class="quick-action">
+                <div class="qa-icon" style="background: linear-gradient(135deg, var(--emerald-400), var(--emerald-600));">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+                </div>
+                <span>حجز موعد</span>
+            </button>
+            <button class="quick-action">
+                <div class="qa-icon" style="background: linear-gradient(135deg, var(--violet-400), var(--violet-600));">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                </div>
+                <span>إنشاء فاتورة</span>
+            </button>
+        </div>
+    </section>
+</div>
