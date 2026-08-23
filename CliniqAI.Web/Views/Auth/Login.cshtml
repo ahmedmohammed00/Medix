@@ -1,0 +1,103 @@
+@model CliniqAI.Core.DTOs.Auth.LoginDto
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | كلينيك برو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/index.css" asp-append-version="true">
+    <style>
+        body {
+            background-color: var(--bg-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+        .login-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .login-logo svg {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .login-logo h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+        .login-logo p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2" style="background: var(--primary-light); right: 10%; top: 10%;"></div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-logo">
+            <svg width="48" height="48" viewBox="0 0 28 28" fill="none">
+                <rect x="2" y="10" width="24" height="8" rx="2" fill="currentColor" opacity="0.9"/>
+                <rect x="10" y="2" width="8" height="24" rx="2" fill="currentColor"/>
+            </svg>
+            <h1>مرحباً بعودتك</h1>
+            <p>قم بتسجيل الدخول لإدارة نظام العيادة.</p>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="error-message visible"></div>
+
+        <form asp-controller="Auth" asp-action="Login" method="post">
+            <div class="form-group mb-4">
+                <label class="form-label" asp-for="Email">البريد الإلكتروني</label>
+                <input asp-for="Email" class="form-input" required autocomplete="email" placeholder="admin@clinic.com">
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-6">
+                <label class="form-label" asp-for="Password">كلمة المرور</label>
+                <input asp-for="Password" type="password" class="form-input" required autocomplete="current-password" placeholder="••••••••">
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full" style="padding: 0.875rem; font-size: 1rem; justify-content: center;">
+                تسجيل الدخول
+            </button>
+            
+            <div style="text-align: center; margin-top: 1rem;">
+                <a asp-action="Register" style="color: var(--primary); text-decoration: none; font-size: 0.875rem;">تسجيل حساب جديد</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

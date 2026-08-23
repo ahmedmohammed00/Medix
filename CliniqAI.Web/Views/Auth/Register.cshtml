@@ -1,0 +1,156 @@
+@model CliniqAI.Core.DTOs.Auth.RegisterTenantDto
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل عيادة | كلينيك برو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/index.css" asp-append-version="true">
+    <style>
+        body {
+            background-color: var(--bg-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .register-container {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 10;
+        }
+        .register-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .register-header svg {
+            color: var(--primary);
+            margin: 0 auto 1rem;
+        }
+        .register-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+        .register-header p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @@media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 2rem 0 1rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2" style="background: var(--primary-light); right: 10%; top: 10%;"></div>
+        <div class="blob blob-3" style="background: var(--secondary); left: 10%; bottom: 10%;"></div>
+    </div>
+
+    <div class="register-container">
+        <div class="register-header">
+            <svg width="48" height="48" viewBox="0 0 28 28" fill="none">
+                <rect x="2" y="10" width="24" height="8" rx="2" fill="currentColor" opacity="0.9"/>
+                <rect x="10" y="2" width="8" height="24" rx="2" fill="currentColor"/>
+            </svg>
+            <h1>إعداد عيادتك</h1>
+            <p>سجل عيادتك وأنشئ حساب المسؤول.</p>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="error-message visible"></div>
+
+        <form asp-controller="Auth" asp-action="Register" method="post">
+            <h3 class="section-title">تفاصيل العيادة</h3>
+            <div class="form-group mb-4">
+                <label class="form-label" asp-for="ClinicName">اسم العيادة</label>
+                <input asp-for="ClinicName" class="form-input" required placeholder="مثال: عيادة الأمل">
+                <span asp-validation-for="ClinicName" class="text-danger"></span>
+            </div>
+            <div class="form-grid mb-4">
+                <div class="form-group">
+                    <label class="form-label" asp-for="ClinicPhone">رقم الهاتف</label>
+                    <input asp-for="ClinicPhone" type="tel" class="form-input" placeholder="(555) 123-4567">
+                    <span asp-validation-for="ClinicPhone" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" asp-for="ClinicAddress">العنوان (اختياري)</label>
+                    <input asp-for="ClinicAddress" class="form-input" placeholder="شارع الصحة 123">
+                    <span asp-validation-for="ClinicAddress" class="text-danger"></span>
+                </div>
+            </div>
+
+            <h3 class="section-title">حساب مدير النظام</h3>
+            <div class="form-grid mb-4">
+                <div class="form-group">
+                    <label class="form-label" asp-for="AdminFullName">الاسم الكامل</label>
+                    <input asp-for="AdminFullName" class="form-input" required placeholder="د. أحمد محمود">
+                    <span asp-validation-for="AdminFullName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" asp-for="AdminEmail">البريد الإلكتروني</label>
+                    <input asp-for="AdminEmail" type="email" class="form-input" required placeholder="admin@clinic.com">
+                    <span asp-validation-for="AdminEmail" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-grid mb-6">
+                <div class="form-group">
+                    <label class="form-label" asp-for="Password">كلمة المرور</label>
+                    <input asp-for="Password" type="password" class="form-input" required placeholder="••••••••">
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" asp-for="ConfirmPassword">تأكيد كلمة المرور</label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-input" required placeholder="••••••••">
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full" style="padding: 0.875rem; font-size: 1rem; justify-content: center;">
+                إنشاء حساب العيادة
+            </button>
+            
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.875rem; color: var(--text-secondary);">
+                لديك حساب بالفعل؟ <a asp-action="Login" style="color: var(--primary); font-weight: 500; text-decoration: none;">تسجيل الدخول</a>
+            </p>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,230 +1,515 @@
 @{
-    ViewData["Title"] = "Dashboard Overview";
+    ViewData["Title"] = "لوحة القيادة";
+    ViewData["PageHeader"] = "مرحباً، د. أحمد";
+    ViewData["PageSubHeader"] = "إليك ما يحدث في عيادتك اليوم";
 }
 
-<!-- Welcome Section -->
-<div class="flex items-center justify-between mb-8 animate-fade-in-up">
-    <div>
-        <h1 class="text-2xl font-bold text-slate-900">Good morning, Dr. Smith 👋</h1>
-        <p class="text-slate-500 mt-1">Here's what's happening at your clinic today.</p>
-    </div>
-    <div class="flex gap-3">
-        <button class="px-4 py-2 bg-white text-slate-700 font-medium text-sm rounded-lg border border-slate-200 shadow-soft-hover hover:bg-slate-50 transition-all flex items-center gap-2">
-            <i data-lucide="calendar-plus" class="w-4 h-4"></i> New Schedule
-        </button>
-        <button class="px-4 py-2 bg-primary text-white font-medium text-sm rounded-lg shadow-soft-hover hover:bg-blue-600 transition-all flex items-center gap-2">
-            <i data-lucide="plus" class="w-4 h-4"></i> Add Patient
-        </button>
-    </div>
-</div>
-
-<!-- Stats Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-    <!-- Stat Card 1 -->
-    <div class="bg-white p-6 rounded-2xl shadow-soft shadow-soft-hover animate-fade-in-up delay-100">
-        <div class="flex items-center justify-between mb-4">
-            <div class="bg-blue-50 p-3 rounded-xl text-primary">
-                <i data-lucide="users" class="w-6 h-6"></i>
-            </div>
-            <span class="flex items-center text-sm font-medium text-green-500 bg-green-50 px-2 py-1 rounded-md">
-                <i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> +12%
+<!-- KPI Cards Row -->
+<section class="kpi-row" aria-label="Key Performance Indicators">
+    <div class="kpi-card" id="kpi-patients" style="--accent: var(--cyan-500); --accent-light: var(--cyan-50);">
+        <div class="kpi-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="kpi-content">
+            <span class="kpi-label">الإجمالي المرضى</span>
+            <span class="kpi-value" data-target="2847">0</span>
+            <span class="kpi-trend up">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/><polyline points="17,6 23,6 23,12"/></svg>
+                +12.5% هذا الشهر
             </span>
         </div>
-        <h3 class="text-slate-500 text-sm font-medium mb-1">Total Patients</h3>
-        <p class="text-3xl font-bold text-slate-900">1,248</p>
+        <div class="kpi-sparkline" id="sparkline-patients"></div>
     </div>
 
-    <!-- Stat Card 2 -->
-    <div class="bg-white p-6 rounded-2xl shadow-soft shadow-soft-hover animate-fade-in-up delay-200">
-        <div class="flex items-center justify-between mb-4">
-            <div class="bg-purple-50 p-3 rounded-xl text-purple-500">
-                <i data-lucide="calendar" class="w-6 h-6"></i>
-            </div>
-            <span class="flex items-center text-sm font-medium text-green-500 bg-green-50 px-2 py-1 rounded-md">
-                <i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> +4
+    <div class="kpi-card" id="kpi-appointments" style="--accent: var(--emerald-500); --accent-light: var(--emerald-50);">
+        <div class="kpi-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="kpi-content">
+            <span class="kpi-label">Today's المواعيد</span>
+            <span class="kpi-value" data-target="38">0</span>
+            <span class="kpi-trend up">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/><polyline points="17,6 23,6 23,12"/></svg>
+                +8.2% مقارنة بالأسبوع الماضي
             </span>
         </div>
-        <h3 class="text-slate-500 text-sm font-medium mb-1">Appointments Today</h3>
-        <p class="text-3xl font-bold text-slate-900">42</p>
+        <div class="kpi-sparkline" id="sparkline-appointments"></div>
     </div>
 
-    <!-- Stat Card 3 -->
-    <div class="bg-white p-6 rounded-2xl shadow-soft shadow-soft-hover animate-fade-in-up delay-300">
-        <div class="flex items-center justify-between mb-4">
-            <div class="bg-green-50 p-3 rounded-xl text-green-500">
-                <i data-lucide="activity" class="w-6 h-6"></i>
-            </div>
-            <span class="flex items-center text-sm font-medium text-slate-500 bg-slate-50 px-2 py-1 rounded-md">
-                No change
+    <div class="kpi-card" id="kpi-revenue" style="--accent: var(--violet-500); --accent-light: var(--violet-50);">
+        <div class="kpi-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="kpi-content">
+            <span class="kpi-label">الإيرادات (الشهرية)</span>
+            <span class="kpi-value kpi-currency" data-target="142580">$0</span>
+            <span class="kpi-trend up">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/><polyline points="17,6 23,6 23,12"/></svg>
+                +18.3% مقارنة بالشهر الماضي
             </span>
         </div>
-        <h3 class="text-slate-500 text-sm font-medium mb-1">Active Doctors</h3>
-        <p class="text-3xl font-bold text-slate-900">18</p>
+        <div class="kpi-sparkline" id="sparkline-revenue"></div>
     </div>
 
-    <!-- Stat Card 4 -->
-    <div class="bg-white p-6 rounded-2xl shadow-soft shadow-soft-hover animate-fade-in-up delay-300">
-        <div class="flex items-center justify-between mb-4">
-            <div class="bg-orange-50 p-3 rounded-xl text-orange-500">
-                <i data-lucide="building" class="w-6 h-6"></i>
-            </div>
-            <span class="flex items-center text-sm font-medium text-red-500 bg-red-50 px-2 py-1 rounded-md">
-                <i data-lucide="trending-down" class="w-3 h-3 mr-1"></i> -1
+    <div class="kpi-card" id="kpi-doctors" style="--accent: var(--amber-500); --accent-light: var(--amber-50);">
+        <div class="kpi-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="kpi-content">
+            <span class="kpi-label">نشط الأطباء</span>
+            <span class="kpi-value" data-target="24">0</span>
+            <span class="kpi-trend neutral">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                عبر 3 فروع
             </span>
         </div>
-        <h3 class="text-slate-500 text-sm font-medium mb-1">Active Branches</h3>
-        <p class="text-3xl font-bold text-slate-900">3</p>
+        <div class="kpi-sparkline" id="sparkline-doctors"></div>
     </div>
-</div>
+</section>
 
-<!-- Main Content Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-    
-    <!-- Left Column: Appointments List -->
-    <div class="lg:col-span-2 bg-white rounded-2xl shadow-soft animate-fade-in-up delay-200">
-        <div class="p-6 border-b border-slate-100 flex items-center justify-between">
-            <h3 class="text-lg font-bold text-slate-800">Today's Appointments</h3>
-            <a href="#" class="text-sm font-medium text-primary hover:text-blue-700 transition-colors">View all</a>
+<!-- Main Grid -->
+<div class="dashboard-grid">
+    <!-- نشاط المواعيد Chart -->
+    <section class="card card-chart" id="card-activity">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">نشاط المواعيد</h2>
+                <p class="card-subtitle">نظرة عامة أسبوعية للمواعيد</p>
+            </div>
+            <div class="card-actions">
+                <button class="chip active" data-range="week">أسبوع</button>
+                <button class="chip" data-range="month">شهر</button>
+                <button class="chip" data-range="year">سنة</button>
+            </div>
         </div>
-        <div class="p-0">
-            <table class="w-full text-left border-collapse">
+        <div class="chart-container" id="activity-chart">
+            <div class="chart-bars">
+                <div class="chart-bar-group" data-day="Mon">
+                    <div class="chart-bar" style="--height: 65%;" data-value="26"><div class="bar-fill"></div></div>
+                    <span class="chart-label">الاثنين</span>
+                </div>
+                <div class="chart-bar-group" data-day="Tue">
+                    <div class="chart-bar" style="--height: 80%;" data-value="32"><div class="bar-fill"></div></div>
+                    <span class="chart-label">الثلاثاء</span>
+                </div>
+                <div class="chart-bar-group" data-day="Wed">
+                    <div class="chart-bar" style="--height: 55%;" data-value="22"><div class="bar-fill"></div></div>
+                    <span class="chart-label">الأربعاء</span>
+                </div>
+                <div class="chart-bar-group" data-day="Thu">
+                    <div class="chart-bar" style="--height: 90%;" data-value="36"><div class="bar-fill"></div></div>
+                    <span class="chart-label">الخميس</span>
+                </div>
+                <div class="chart-bar-group" data-day="Fri">
+                    <div class="chart-bar" style="--height: 70%;" data-value="28"><div class="bar-fill"></div></div>
+                    <span class="chart-label">الجمعة</span>
+                </div>
+                <div class="chart-bar-group" data-day="Sat">
+                    <div class="chart-bar" style="--height: 45%;" data-value="18"><div class="bar-fill"></div></div>
+                    <span class="chart-label">السبت</span>
+                </div>
+                <div class="chart-bar-group" data-day="Sun">
+                    <div class="chart-bar" style="--height: 20%;" data-value="8"><div class="bar-fill"></div></div>
+                    <span class="chart-label">الأحد</span>
+                </div>
+            </div>
+            <div class="chart-y-axis">
+                <span>40</span>
+                <span>30</span>
+                <span>20</span>
+                <span>10</span>
+                <span>0</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment الحالة Donut -->
+    <section class="card card-donut" id="card-status">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">حالة المواعيد</h2>
+                <p class="card-subtitle">تفصيل مواعيد اليوم</p>
+            </div>
+        </div>
+        <div class="donut-container">
+            <svg class="donut-chart" viewBox="0 0 200 200" id="donut-chart">
+                <circle class="donut-ring" cx="100" cy="100" r="80"/>
+                <circle class="donut-segment seg-completed" cx="100" cy="100" r="80" style="--offset: 0; --percent: 42;"/>
+                <circle class="donut-segment seg-confirmed" cx="100" cy="100" r="80" style="--offset: 42; --percent: 26;"/>
+                <circle class="donut-segment seg-scheduled" cx="100" cy="100" r="80" style="--offset: 68; --percent: 18;"/>
+                <circle class="donut-segment seg-cancelled" cx="100" cy="100" r="80" style="--offset: 86; --percent: 8;"/>
+                <circle class="donut-segment seg-noshow" cx="100" cy="100" r="80" style="--offset: 94; --percent: 6;"/>
+            </svg>
+            <div class="donut-center">
+                <span class="donut-total">38</span>
+                <span class="donut-label">الإجمالي</span>
+            </div>
+        </div>
+        <div class="donut-legend">
+            <div class="legend-item"><span class="legend-dot" style="background: var(--emerald-500);"></span>مكتمل <strong>16</strong></div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--cyan-500);"></span>مؤكد <strong>10</strong></div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--violet-500);"></span>مجدول <strong>7</strong></div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--amber-500);"></span>ملغى <strong>3</strong></div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--rose-500);"></span>لم يحضر <strong>2</strong></div>
+        </div>
+    </section>
+
+    <!-- Upcoming المواعيد -->
+    <section class="card card-appointments" id="card-upcoming">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">Upcoming المواعيد</h2>
+                <p class="card-subtitle">الزيارات المجدولة القادمة</p>
+            </div>
+            <a href="#" class="link-btn" id="view-all-appointments">عرض الكل</a>
+        </div>
+        <div class="appointments-list">
+            <div class="appointment-item">
+                <div class="appt-time">
+                    <span class="time">09:30</span>
+                    <span class="period">AM</span>
+                </div>
+                <div class="appt-divider">
+                    <span class="appt-dot" style="background: var(--emerald-500);"></span>
+                    <span class="appt-line"></span>
+                </div>
+                <div class="appt-details">
+                    <div class="appt-patient">
+                        <span class="patient-avatar" style="background: var(--blue-50); color: var(--blue-600);">SM</span>
+                        <div>
+                            <span class="patient-name">Sarah Mitchell</span>
+                            <span class="patient-info">فحص عام • Dr. Wilson</span>
+                        </div>
+                    </div>
+                    <span class="appt-status confirmed">مؤكد</span>
+                </div>
+            </div>
+
+            <div class="appointment-item">
+                <div class="appt-time">
+                    <span class="time">10:15</span>
+                    <span class="period">AM</span>
+                </div>
+                <div class="appt-divider">
+                    <span class="appt-dot" style="background: var(--violet-500);"></span>
+                    <span class="appt-line"></span>
+                </div>
+                <div class="appt-details">
+                    <div class="appt-patient">
+                        <span class="patient-avatar" style="background: linear-gradient(135deg, var(--violet-400), var(--violet-600));">JR</span>
+                        <div>
+                            <span class="patient-name">James Rodriguez</span>
+                            <span class="patient-info">متابعة قلب • Dr. Chen</span>
+                        </div>
+                    </div>
+                    <span class="appt-status scheduled">مجدول</span>
+                </div>
+            </div>
+
+            <div class="appointment-item">
+                <div class="appt-time">
+                    <span class="time">11:00</span>
+                    <span class="period">AM</span>
+                </div>
+                <div class="appt-divider">
+                    <span class="appt-dot" style="background: var(--emerald-500);"></span>
+                    <span class="appt-line"></span>
+                </div>
+                <div class="appt-details">
+                    <div class="appt-patient">
+                        <span class="patient-avatar" style="background: linear-gradient(135deg, var(--emerald-400), var(--emerald-600));">EK</span>
+                        <div>
+                            <span class="patient-name">Emily Kowalski</span>
+                            <span class="patient-info">تنظيف أسنان • Dr. Patel</span>
+                        </div>
+                    </div>
+                    <span class="appt-status confirmed">مؤكد</span>
+                </div>
+            </div>
+
+            <div class="appointment-item">
+                <div class="appt-time">
+                    <span class="time">01:30</span>
+                    <span class="period">PM</span>
+                </div>
+                <div class="appt-divider">
+                    <span class="appt-dot" style="background: var(--amber-500);"></span>
+                    <span class="appt-line"></span>
+                </div>
+                <div class="appt-details">
+                    <div class="appt-patient">
+                        <span class="patient-avatar" style="background: linear-gradient(135deg, var(--amber-400), var(--amber-600));">MH</span>
+                        <div>
+                            <span class="patient-name">Michael Huang</span>
+                            <span class="patient-info">استشارة جلدية • Dr. Naser</span>
+                        </div>
+                    </div>
+                    <span class="appt-status scheduled">مجدول</span>
+                </div>
+            </div>
+
+            <div class="appointment-item">
+                <div class="appt-time">
+                    <span class="time">02:45</span>
+                    <span class="period">PM</span>
+                </div>
+                <div class="appt-divider">
+                    <span class="appt-dot" style="background: var(--cyan-500);"></span>
+                </div>
+                <div class="appt-details">
+                    <div class="appt-patient">
+                        <span class="patient-avatar" style="background: linear-gradient(135deg, var(--rose-400), var(--rose-600));">LA</span>
+                        <div>
+                            <span class="patient-name">Laura Adams</span>
+                            <span class="patient-info">طب أطفال • Dr. Wilson</span>
+                        </div>
+                    </div>
+                    <span class="appt-status checked-in">Checked In</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent الفواتير -->
+    <section class="card card-invoices" id="card-invoices">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">Recent الفواتير</h2>
+                <p class="card-subtitle">أحدث نشاطات الدفع</p>
+            </div>
+            <a href="#" class="link-btn" id="view-all-invoices">عرض الكل</a>
+        </div>
+        <div class="invoices-table-wrap">
+            <table class="invoices-table">
                 <thead>
-                    <tr class="bg-slate-50/50">
-                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Patient</th>
-                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Time</th>
-                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Doctor</th>
-                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
-                        <th class="px-6 py-4"></th>
+                    <tr>
+                        <th>رقم الفاتورة</th>
+                        <th>المريض</th>
+                        <th>المبلغ</th>
+                        <th>الحالة</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <!-- Row 1 -->
-                    <tr class="hover:bg-slate-50/50 transition-colors group">
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">
-                                    JS
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-slate-900">John Smith</p>
-                                    <p class="text-xs text-slate-500">General Checkup</p>
-                                </div>
+                <tbody>
+                    <tr>
+                        <td class="invoice-num">#INV-2847</td>
+                        <td>
+                            <div class="table-patient">
+                                <span class="mini-avatar" style="background: linear-gradient(135deg, var(--cyan-400), var(--cyan-600));">SM</span>
+                                Sarah Mitchell
                             </div>
                         </td>
-                        <td class="px-6 py-4 text-sm text-slate-600">09:00 AM</td>
-                        <td class="px-6 py-4 text-sm text-slate-600">Dr. Sarah Lee</td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
-                                Confirmed
-                            </span>
-                        </td>
-                        <td class="px-6 py-4 text-right">
-                            <button class="text-slate-400 hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
-                                <i data-lucide="more-horizontal" class="w-5 h-5"></i>
-                            </button>
-                        </td>
+                        <td class="amount">$350.00</td>
+                        <td><span class="status-badge paid">مدفوع</span></td>
                     </tr>
-                    <!-- Row 2 -->
-                    <tr class="hover:bg-slate-50/50 transition-colors group">
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-sm">
-                                    EJ
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-slate-900">Emma Johnson</p>
-                                    <p class="text-xs text-slate-500">Dental Cleaning</p>
-                                </div>
+                    <tr>
+                        <td class="invoice-num">#INV-2846</td>
+                        <td>
+                            <div class="table-patient">
+                                <span class="mini-avatar" style="background: linear-gradient(135deg, var(--violet-400), var(--violet-600));">JR</span>
+                                James Rodriguez
                             </div>
                         </td>
-                        <td class="px-6 py-4 text-sm text-slate-600">10:30 AM</td>
-                        <td class="px-6 py-4 text-sm text-slate-600">Dr. Mark Davis</td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700">
-                                Pending
-                            </span>
-                        </td>
-                        <td class="px-6 py-4 text-right">
-                            <button class="text-slate-400 hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
-                                <i data-lucide="more-horizontal" class="w-5 h-5"></i>
-                            </button>
-                        </td>
+                        <td class="amount">$1,200.00</td>
+                        <td><span class="status-badge pending">قيد الانتظار</span></td>
                     </tr>
-                    <!-- Row 3 -->
-                    <tr class="hover:bg-slate-50/50 transition-colors group">
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-sm">
-                                    MR
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-slate-900">Michael Rodriguez</p>
-                                    <p class="text-xs text-slate-500">Follow-up</p>
-                                </div>
+                    <tr>
+                        <td class="invoice-num">#INV-2845</td>
+                        <td>
+                            <div class="table-patient">
+                                <span class="mini-avatar" style="background: linear-gradient(135deg, var(--emerald-400), var(--emerald-600));">EK</span>
+                                Emily Kowalski
                             </div>
                         </td>
-                        <td class="px-6 py-4 text-sm text-slate-600">11:15 AM</td>
-                        <td class="px-6 py-4 text-sm text-slate-600">Dr. Sarah Lee</td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
-                                Confirmed
-                            </span>
+                        <td class="amount">$580.00</td>
+                        <td><span class="status-badge paid">مدفوع</span></td>
+                    </tr>
+                    <tr>
+                        <td class="invoice-num">#INV-2844</td>
+                        <td>
+                            <div class="table-patient">
+                                <span class="mini-avatar" style="background: linear-gradient(135deg, var(--amber-400), var(--amber-600));">MH</span>
+                                Michael Huang
+                            </div>
                         </td>
-                        <td class="px-6 py-4 text-right">
-                            <button class="text-slate-400 hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
-                                <i data-lucide="more-horizontal" class="w-5 h-5"></i>
-                            </button>
+                        <td class="amount">$425.00</td>
+                        <td><span class="status-badge partial">جزئي</span></td>
+                    </tr>
+                    <tr>
+                        <td class="invoice-num">#INV-2843</td>
+                        <td>
+                            <div class="table-patient">
+                                <span class="mini-avatar" style="background: linear-gradient(135deg, var(--rose-400), var(--rose-600));">LA</span>
+                                Laura Adams
+                            </div>
                         </td>
+                        <td class="amount">$275.00</td>
+                        <td><span class="status-badge cancelled">ملغى</span></td>
                     </tr>
                 </tbody>
             </table>
         </div>
-    </div>
+    </section>
 
-    <!-- Right Column: Quick Actions & Recent Activity -->
-    <div class="space-y-8 animate-fade-in-up delay-300">
-        
-        <!-- Recent Activity -->
-        <div class="bg-white rounded-2xl shadow-soft p-6">
-            <h3 class="text-lg font-bold text-slate-800 mb-6">Recent Activity</h3>
-            
-            <div class="space-y-6">
-                <!-- Activity Item -->
-                <div class="flex gap-4 relative">
-                    <div class="absolute top-8 left-4 bottom-0 w-px bg-slate-200 -z-10"></div>
-                    <div class="w-8 h-8 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
-                        <i data-lucide="user-plus" class="w-4 h-4 text-primary"></i>
+    <!-- Top الأطباء Performance -->
+    <section class="card card-doctors" id="card-doctors">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">أداء الأطباء</h2>
+                <p class="card-subtitle">Top performing physicians هذا الشهر</p>
+            </div>
+        </div>
+        <div class="doctors-list">
+            <div class="doctor-card">
+                <div class="doctor-avatar" style="background: var(--blue-50); color: var(--blue-600);">
+                    <span>DW</span>
+                </div>
+                <div class="doctor-info">
+                    <span class="doctor-name">Dr. Sarah Wilson</span>
+                    <span class="doctor-spec">طب عام</span>
+                </div>
+                <div class="doctor-stats">
+                    <div class="stat">
+                        <span class="stat-value">156</span>
+                        <span class="stat-label">المرضى</span>
                     </div>
-                    <div>
-                        <p class="text-sm text-slate-900"><span class="font-medium">New patient registered:</span> Alice Cooper</p>
-                        <p class="text-xs text-slate-500 mt-1">10 mins ago</p>
+                    <div class="stat">
+                        <span class="stat-value">4.9</span>
+                        <span class="stat-label">التقييم</span>
                     </div>
                 </div>
-                
-                <!-- Activity Item -->
-                <div class="flex gap-4 relative">
-                    <div class="absolute top-8 left-4 bottom-0 w-px bg-slate-200 -z-10"></div>
-                    <div class="w-8 h-8 rounded-full bg-green-50 border border-green-100 flex items-center justify-center shrink-0">
-                        <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
+                <div class="doctor-bar">
+                    <div class="bar-track">
+                        <div class="bar-progress" style="--width: 92%;"></div>
                     </div>
-                    <div>
-                        <p class="text-sm text-slate-900"><span class="font-medium">Appointment completed:</span> John Smith</p>
-                        <p class="text-xs text-slate-500 mt-1">1 hour ago</p>
+                    <span class="bar-label">92% استغلال الوقت</span>
+                </div>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doctor-avatar" style="background: linear-gradient(135deg, var(--violet-400), var(--violet-600));">
+                    <span>DC</span>
+                </div>
+                <div class="doctor-info">
+                    <span class="doctor-name">Dr. Li Chen</span>
+                    <span class="doctor-spec">أمراض القلب</span>
+                </div>
+                <div class="doctor-stats">
+                    <div class="stat">
+                        <span class="stat-value">134</span>
+                        <span class="stat-label">المرضى</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">4.8</span>
+                        <span class="stat-label">التقييم</span>
                     </div>
                 </div>
-                
-                <!-- Activity Item -->
-                <div class="flex gap-4">
-                    <div class="w-8 h-8 rounded-full bg-purple-50 border border-purple-100 flex items-center justify-center shrink-0">
-                        <i data-lucide="file-text" class="w-4 h-4 text-purple-500"></i>
+                <div class="doctor-bar">
+                    <div class="bar-track">
+                        <div class="bar-progress" style="--width: 85%;"></div>
                     </div>
-                    <div>
-                        <p class="text-sm text-slate-900"><span class="font-medium">Lab results uploaded:</span> Emma Johnson</p>
-                        <p class="text-xs text-slate-500 mt-1">2 hours ago</p>
+                    <span class="bar-label">85% استغلال الوقت</span>
+                </div>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doctor-avatar" style="background: linear-gradient(135deg, var(--emerald-400), var(--emerald-600));">
+                    <span>DP</span>
+                </div>
+                <div class="doctor-info">
+                    <span class="doctor-name">Dr. Anita Patel</span>
+                    <span class="doctor-spec">طب الأسنان</span>
+                </div>
+                <div class="doctor-stats">
+                    <div class="stat">
+                        <span class="stat-value">128</span>
+                        <span class="stat-label">المرضى</span>
                     </div>
+                    <div class="stat">
+                        <span class="stat-value">4.9</span>
+                        <span class="stat-label">التقييم</span>
+                    </div>
+                </div>
+                <div class="doctor-bar">
+                    <div class="bar-track">
+                        <div class="bar-progress" style="--width: 78%;"></div>
+                    </div>
+                    <span class="bar-label">78% استغلال الوقت</span>
+                </div>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doctor-avatar" style="background: linear-gradient(135deg, var(--amber-400), var(--amber-600));">
+                    <span>DN</span>
+                </div>
+                <div class="doctor-info">
+                    <span class="doctor-name">Dr. Omar Naser</span>
+                    <span class="doctor-spec">الأمراض الجلدية</span>
+                </div>
+                <div class="doctor-stats">
+                    <div class="stat">
+                        <span class="stat-value">112</span>
+                        <span class="stat-label">المرضى</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">4.7</span>
+                        <span class="stat-label">التقييم</span>
+                    </div>
+                </div>
+                <div class="doctor-bar">
+                    <div class="bar-track">
+                        <div class="bar-progress" style="--width: 71%;"></div>
+                    </div>
+                    <span class="bar-label">71% استغلال الوقت</span>
                 </div>
             </div>
         </div>
+    </section>
 
-    </div>
+    <!-- إجراءات سريعة -->
+    <section class="card card-quick-actions" id="card-actions">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">إجراءات سريعة</h2>
+                <p class="card-subtitle">المهام الشائعة</p>
+            </div>
+        </div>
+        <div class="quick-actions-grid">
+            <button class="quick-action" id="action-new-patient">
+                <div class="qa-icon" style="background: linear-gradient(135deg, var(--cyan-400), var(--cyan-600));">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                </div>
+                <span>New المريض</span>
+            </button>
+            <button class="quick-action" id="action-new-appointment">
+                <div class="qa-icon" style="background: linear-gradient(135deg, var(--emerald-400), var(--emerald-600));">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+                </div>
+                <span>حجز موعد</span>
+            </button>
+            <button class="quick-action" id="action-new-invoice">
+                <div class="qa-icon" style="background: linear-gradient(135deg, var(--violet-400), var(--violet-600));">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                </div>
+                <span>إنشاء فاتورة</span>
+            </button>
+            <button class="quick-action" id="action-new-encounter">
+                <div class="qa-icon" style="background: linear-gradient(135deg, var(--amber-400), var(--amber-600));">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </div>
+                <span>بدء زيارة</span>
+            </button>
+            <button class="quick-action" id="action-add-doctor">
+                <div class="qa-icon" style="background: linear-gradient(135deg, var(--rose-400), var(--rose-600));">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <span>إضافة طبيب</span>
+            </button>
+            <button class="quick-action" id="action-reports">
+                <div class="qa-icon" style="background: linear-gradient(135deg, var(--slate-400), var(--slate-600));">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <span>التقارير</span>
+            </button>
+        </div>
+    </section>
 </div>
